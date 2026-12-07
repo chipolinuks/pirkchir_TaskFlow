@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+
 function getStatusClass(status) {
  if (status === 'Готово') return 'status done';
  if (status === 'В работе') return 'status progress';
@@ -45,12 +47,20 @@ export default function TaskCard({
  Готово
  </button>
  )}
+ <Link
+ className="taskActionLink"
+ to={`/tasks/${task.id}`}
+>
+ Открыть
+</Link>
+ {onEdit && (
  <button
  type="button"
  onClick={() => onEdit(task)}
  >
  Изменить
  </button>
+)}
  <button
  className="dangerAction"
  type="button"
