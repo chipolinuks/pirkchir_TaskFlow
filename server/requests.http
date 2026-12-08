@@ -5,22 +5,35 @@
 ### Проверка сервера и PostgreSQL
 GET {{baseUrl}}/api/health
 
-### Получить все задачи
+### Регистрация нового пользователя
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Алексей",
+  "email": "alexey@example.com",
+  "password": "password123"
+}
+
+### Текущий пользователь (после регистрации/входа)
+GET {{baseUrl}}/api/auth/me
+
+### Задачи текущего пользователя (защищено)
 GET {{baseUrl}}/api/tasks
 
-### Фильтр по статусу
+### Фильтр задач по статусу
 GET {{baseUrl}}/api/tasks?status=Готово
 
-### Фильтр по приоритету
+### Фильтр задач по приоритету
 GET {{baseUrl}}/api/tasks?priority=Высокий
 
-### Фильтр по проекту (самостоятельное задание)
+### Фильтр задач по проекту
 GET {{baseUrl}}/api/tasks?project=Учебный%20проект
 
 ### Получить одну задачу
 GET {{baseUrl}}/api/tasks/{{taskId}}
 
-### Создать задачу
+### Создать задачу (автоматически привязывается к текущему пользователю)
 POST {{baseUrl}}/api/tasks
 Content-Type: application/json
 
@@ -33,7 +46,7 @@ Content-Type: application/json
   "dueDate": "2026-09-30"
 }
 
-### Создать задачу без description (проверка необязательности)
+### Создать задачу без description
 POST {{baseUrl}}/api/tasks
 Content-Type: application/json
 
@@ -79,3 +92,9 @@ GET {{baseUrl}}/api/unknown
 
 ### Статистика (самостоятельное задание)
 GET {{baseUrl}}/api/stats
+
+### Выход из системы
+POST {{baseUrl}}/api/auth/logout
+
+### Проверка: задачи после выхода должны вернуть 401
+GET {{baseUrl}}/api/tasks
