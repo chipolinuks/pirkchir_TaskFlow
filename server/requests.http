@@ -98,3 +98,14 @@ POST {{baseUrl}}/api/auth/logout
 
 ### Проверка: задачи после выхода должны вернуть 401
 GET {{baseUrl}}/api/tasks
+
+### Неверный статус
+POST http://localhost:3000/api/tasks
+Content-Type: application/json
+{
+ "title": "Проверить финальную версию",
+ "project": "TaskFlow",
+ "status": "Когда-нибудь",
+ "priority": "Высокий",
+ "dueDate": "2026-10-01"
+}
